@@ -49,10 +49,7 @@ if (import.meta.server) {
       :roman="roman"
     />
     <PageBlank kind="title-verso" />
-    <PageFrontispiece
-      v-if="book.frontispiece"
-      :frontispiece="book.frontispiece"
-    />
+    <PageFrontispiece v-if="book.frontispiece" :frontispiece="book.frontispiece" />
     <PageBlank v-if="book.frontispiece" kind="frontispiece-verso" />
     <PageBody>
       <ContentRenderer :value="book" />
@@ -69,18 +66,10 @@ if (import.meta.server) {
       :printer="book.printer"
     >
       <template v-if="book.frontispiece?.credit" #imageCredit>
-        <MDC
-          :value="book.frontispiece.credit"
-          tag="div"
-          class="space-y-(--colophon-p-gap)"
-        />
+        <MDC :value="book.frontispiece.credit" tag="div" class="space-y-(--colophon-p-gap)" />
       </template>
       <template v-if="book.colophonNote" #note>
-        <MDC
-          :value="book.colophonNote"
-          tag="div"
-          class="space-y-(--colophon-p-gap)"
-        />
+        <MDC :value="book.colophonNote" tag="div" class="space-y-(--colophon-p-gap)" />
       </template>
     </PageColophon>
   </article>

@@ -13,9 +13,7 @@ if (!data.value) {
   })
 }
 
-const fullAuthor = computed(
-  () => `${data.value!.authorFirst} ${data.value!.authorLast}`,
-)
+const fullAuthor = computed(() => `${data.value!.authorFirst} ${data.value!.authorLast}`)
 const yearRoman = computed(() => toRoman(data.value!.year))
 
 if (import.meta.server) {
@@ -35,12 +33,8 @@ if (import.meta.server) {
           <p class="font-display text-4xl/tight">Privatdruck</p>
           <p class="font-display text-4xl/tight">Kloster Mildenfurth</p>
           <div class="mx-auto mt-5 w-max">
-            <hr
-              class="border-x-0 border-t border-b-0 border-current opacity-85"
-            />
-            <p
-              class="mt-3 font-display leading-none tracking-widest uppercase oldstyle-nums"
-            >
+            <hr class="border-x-0 border-t border-b-0 border-current opacity-85" />
+            <p class="mt-3 font-display leading-none tracking-widest uppercase oldstyle-nums">
               {{ yearRoman }}
             </p>
           </div>

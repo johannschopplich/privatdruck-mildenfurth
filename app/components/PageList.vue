@@ -67,9 +67,7 @@ function parseSupplement(text: string): TitlePart[] {
                   >{{ part.value }}</component
                 >
               </div>
-              <div v-if="publication.note" class="text-meta">
-                ({{ publication.note }})
-              </div>
+              <div v-if="publication.note" class="text-meta">({{ publication.note }})</div>
             </td>
           </tr>
         </tbody>

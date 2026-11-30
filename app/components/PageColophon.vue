@@ -17,9 +17,7 @@ const slots = defineSlots<{
 </script>
 
 <template>
-  <section
-    class="page-colophon flex min-h-(--text-block-height) flex-col text-meta"
-  >
+  <section class="page-colophon flex min-h-(--text-block-height) flex-col text-meta">
     <div class="space-y-(--colophon-p-gap)">
       <p>
         {{ ordinal }} Privatdruck für den<br />
@@ -31,11 +29,7 @@ const slots = defineSlots<{
         zur Lesung {{ authorGenitive }} am {{ readingDate }}<br />
         im {{ location }}.
       </p>
-      <p>
-        Dieses Exemplar trägt die Nummer:<span
-          class="inline-block w-[3.5em]"
-        />/ {{ copies }}
-      </p>
+      <p>Dieses Exemplar trägt die Nummer:<span class="inline-block w-[3.5em]" />/ {{ copies }}</p>
     </div>
     <div class="mt-auto space-y-(--colophon-p-gap)">
       <p>
@@ -54,13 +48,10 @@ const slots = defineSlots<{
           Gedruckt im Druckhaus Gera GmbH<br />
         </template>
         auf Geese Papier ALSTER 150 bläulichweiß der Firma<br />
-        Ernst A. Geese GmbH, Henstedt-Ulzburg<template
-          v-if="printer === 'druckhaus-gera'"
+        Ernst A. Geese GmbH, Henstedt-Ulzburg<template v-if="printer === 'druckhaus-gera'"
           >,<br />gebunden in der Druckerei Rüss, Potsdam.</template
         ><template v-else>.</template
-        ><template v-if="!slots.imageCredit"
-          ><br />Hergestellt im Eigenverlag.</template
-        >
+        ><template v-if="!slots.imageCredit"><br />Hergestellt im Eigenverlag.</template>
       </p>
       <slot name="imageCredit" />
       <p v-if="slots.imageCredit">Hergestellt im Eigenverlag.</p>

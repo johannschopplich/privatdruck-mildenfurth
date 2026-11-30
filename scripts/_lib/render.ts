@@ -42,19 +42,14 @@ export async function renderRoute(options: RenderOptions) {
       })
 
       const chromiumLabel = ansis.dim('[chromium]')
-      page.on('pageerror', (error) =>
-        clack.log.error(`${chromiumLabel} ${error.message}`),
-      )
+      page.on('pageerror', (error) => clack.log.error(`${chromiumLabel} ${error.message}`))
       page.on('console', (message) => {
-        if (message.type() === 'error')
-          clack.log.error(`${chromiumLabel} ${message.text()}`)
+        if (message.type() === 'error') clack.log.error(`${chromiumLabel} ${message.text()}`)
       })
 
       const failedRequests: string[] = []
       page.on('requestfailed', (request) => {
-        failedRequests.push(
-          `${request.url()} – ${request.failure()?.errorText ?? 'unknown error'}`,
-        )
+        failedRequests.push(`${request.url()} – ${request.failure()?.errorText ?? 'unknown error'}`)
       })
 
       // `page.pdf()` emulates print itself, but the media type has to be set
@@ -69,9 +64,7 @@ export async function renderRoute(options: RenderOptions) {
       await page.evaluate(async () => {
         await document.fonts.ready
         // Two frames: the first schedules the paint, the second runs after it.
-        await new Promise((resolve) =>
-          requestAnimationFrame(() => requestAnimationFrame(resolve)),
-        )
+        await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
       })
 
       if (failedRequests.length > 0) {

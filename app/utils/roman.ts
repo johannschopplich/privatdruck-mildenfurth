@@ -17,8 +17,6 @@ const ROMAN_NUMERALS = [
 export function toRoman(value: number): string {
   if (value <= 0) return ''
 
-  const [decimal, numeral] = ROMAN_NUMERALS.find(
-    ([threshold]) => value >= threshold,
-  )!
+  const [decimal, numeral] = ROMAN_NUMERALS.find(([threshold]) => value >= threshold)!
   return numeral + toRoman(value - decimal)
 }

@@ -25,8 +25,7 @@
   --color-og-ink: oklch(14% 0.005 55);
 
   --shadow-og-inset:
-    inset 1px 0 0 rgb(0 0 0 / 0.05), -1px 0 0 rgb(0 0 0 / 0.12),
-    -6px 0 14px rgb(0 0 0 / 0.12);
+    inset 1px 0 0 rgb(0 0 0 / 0.05), -1px 0 0 rgb(0 0 0 / 0.12), -6px 0 14px rgb(0 0 0 / 0.12);
 }
 
 @utility text-display-cover {

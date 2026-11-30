@@ -6,9 +6,7 @@ defineProps<{
 </script>
 
 <template>
-  <section
-    class="page-cover relative h-(--trim-h) w-(--trim-w) overflow-hidden"
-  >
+  <section class="page-cover relative h-(--trim-h) w-(--trim-w) overflow-hidden">
     <div
       class="absolute inset-0 box-border flex flex-row items-end justify-end pt-(--bottom-margin) pr-(--cover-edge) [writing-mode:sideways-lr]"
     >

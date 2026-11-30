@@ -5,9 +5,5 @@ defineProps<{
 </script>
 
 <template>
-  <section
-    class="page-blank"
-    :class="`page-blank-${kind}`"
-    aria-hidden="true"
-  />
+  <section class="page-blank" :class="`page-blank-${kind}`" aria-hidden="true" />
 </template>

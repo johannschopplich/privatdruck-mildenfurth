@@ -9,12 +9,8 @@
   --outer-margin: 26mm;
   --cover-edge: 12mm;
   /* Derived – change the margins, not these. */
-  --text-block-width: calc(
-    var(--trim-w) - var(--inner-margin) - var(--outer-margin)
-  );
-  --text-block-height: calc(
-    var(--trim-h) - var(--top-margin) - var(--bottom-margin)
-  );
+  --text-block-width: calc(var(--trim-w) - var(--inner-margin) - var(--outer-margin));
+  --text-block-height: calc(var(--trim-h) - var(--top-margin) - var(--bottom-margin));
   /* Vertical rhythm unit – one body line (16.5pt ≈ 5.82mm). All vertical
      offsets derive from this so the layout snaps to a single grid. */
   --baseline: calc(var(--text-body) * var(--leading-body));
@@ -48,8 +44,7 @@
 @page {
   size: var(--trim-w) var(--trim-h);
   /* Default = recto. :left flips inner/outer below. */
-  margin: var(--top-margin) var(--outer-margin) var(--bottom-margin)
-    var(--inner-margin);
+  margin: var(--top-margin) var(--outer-margin) var(--bottom-margin) var(--inner-margin);
   /* thinThick rule above the text block. @top-center on a page with only a
      center margin box spans from inner to outer page-margin, so the rule
      stays centered on both recto and verso. Suppressed on cover/blanks. */
@@ -66,8 +61,7 @@
 }
 
 @page :left {
-  margin: var(--top-margin) var(--inner-margin) var(--bottom-margin)
-    var(--outer-margin);
+  margin: var(--top-margin) var(--inner-margin) var(--bottom-margin) var(--outer-margin);
 }
 
 @page cover {
