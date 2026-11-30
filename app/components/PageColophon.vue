@@ -54,7 +54,6 @@ const slots = defineSlots<{
           Gedruckt im Druckhaus Gera GmbH<br />
         </template>
         auf Geese Papier ALSTER 150 bläulichweiß der Firma<br />
-        <!-- eslint-disable vue/multiline-html-element-content-newline -->
         Ernst A. Geese GmbH, Henstedt-Ulzburg<template
           v-if="printer === 'druckhaus-gera'"
           >,<br />gebunden in der Druckerei Rüss, Potsdam.</template
@@ -62,7 +61,6 @@ const slots = defineSlots<{
         ><template v-if="!slots.imageCredit"
           ><br />Hergestellt im Eigenverlag.</template
         >
-        <!-- eslint-enable vue/multiline-html-element-content-newline -->
       </p>
       <slot name="imageCredit" />
       <p v-if="slots.imageCredit">Hergestellt im Eigenverlag.</p>

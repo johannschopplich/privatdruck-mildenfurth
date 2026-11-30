@@ -59,7 +59,6 @@ function parseSupplement(text: string): TitlePart[] {
             </td>
             <td>
               <div class="whitespace-pre-line">
-                <!-- eslint-disable vue/multiline-html-element-content-newline -->
                 <component
                   :is="part.kind === 'title' ? 'cite' : 'span'"
                   v-for="(part, index) in renderTitle(publication)"
@@ -67,7 +66,6 @@ function parseSupplement(text: string): TitlePart[] {
                   :class="part.kind === 'title' ? 'italic' : undefined"
                   >{{ part.value }}</component
                 >
-                <!-- eslint-enable vue/multiline-html-element-content-newline -->
               </div>
               <div v-if="publication.note" class="text-meta">
                 ({{ publication.note }})
