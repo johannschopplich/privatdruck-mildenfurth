@@ -11,6 +11,10 @@ export default defineNuxtConfig({
 
   compatibilityDate: '2026-01-01',
 
+  future: {
+    compatibilityVersion: 5,
+  },
+
   content: {
     experimental: {
       sqliteConnector: 'native',
