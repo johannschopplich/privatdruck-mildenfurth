@@ -47,9 +47,15 @@ export async function renderRoute(options: RenderOptions) {
         if (message.type() === 'error') clack.log.error(`${chromiumLabel} ${message.text()}`)
       })
 
-      const failedRequests: string[] = []
+      const failedRequests = new Map<string, string>()
       page.on('requestfailed', (request) => {
-        failedRequests.push(`${request.url()} – ${request.failure()?.errorText ?? 'unknown error'}`)
+        // Chromium also aborts fonts and stylesheets that already returned a 404.
+        if (failedRequests.has(request.url())) return
+        failedRequests.set(request.url(), request.failure()?.errorText ?? 'unknown error')
+      })
+      page.on('response', (response) => {
+        if (response.status() >= 400)
+          failedRequests.set(response.url(), `HTTP ${response.status()}`)
       })
 
       // `page.pdf()` emulates print itself, but the media type has to be set
@@ -67,9 +73,9 @@ export async function renderRoute(options: RenderOptions) {
         await new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve)))
       })
 
-      if (failedRequests.length > 0) {
+      if (failedRequests.size > 0) {
         throw new Error(
-          `${failedRequests.length} resource(s) failed to load:\n${failedRequests.map((entry) => `  ${entry}`).join('\n')}`,
+          `${failedRequests.size} resource(s) failed to load:\n${Array.from(failedRequests, ([url, reason]) => `  ${url} – ${reason}`).join('\n')}`,
         )
       }
 
