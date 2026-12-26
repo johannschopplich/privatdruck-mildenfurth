@@ -34,7 +34,7 @@ await mkdir(dirname(outFile), { recursive: true })
 // Upfront, so a crashed run leaves no file rather than the previous PDF
 // looking freshly exported. Past volumes are symlinks into the private content
 // repo, so this deletes the link target and writes back through the link.
-await rm(await realpath(outFile).catch(() => outFile), { force: true })
+if (existsSync(outFile)) await rm(await realpath(outFile))
 
 await renderRoute({
   publicDir,
