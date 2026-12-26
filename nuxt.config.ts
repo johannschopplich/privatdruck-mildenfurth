@@ -15,6 +15,11 @@ export default defineNuxtConfig({
     compatibilityVersion: 5,
   },
 
+  features: {
+    // Chromium prints the generated HTML, so hydration adds nothing.
+    noScripts: 'production',
+  },
+
   content: {
     experimental: {
       sqliteConnector: 'native',
