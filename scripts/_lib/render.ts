@@ -3,7 +3,7 @@ import * as clack from '@clack/prompts'
 import * as ansis from 'ansis'
 import { chromium } from 'playwright'
 import { serve } from 'srvx'
-import { serveStatic } from 'srvx/static'
+import { staticMiddleware } from 'srvx/static'
 
 export interface RenderOptions {
   publicDir: string
@@ -25,7 +25,7 @@ export async function renderRoute(options: RenderOptions) {
   const previewServer = serve({
     port: 0,
     hostname: 'localhost',
-    middleware: [serveStatic({ dir: options.publicDir })],
+    middleware: [staticMiddleware({ dir: options.publicDir })],
     fetch: () => new Response('Not found', { status: 404 }),
   })
 
